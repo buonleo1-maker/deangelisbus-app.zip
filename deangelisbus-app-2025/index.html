@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="it">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DEANGELISBUS – Presenze</title>
+
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="512x512" href="icons/icon-512.png">
+<link rel="apple-touch-icon" href="icons/icon-512.png">
+
+<meta name="theme-color" content="#0078D7">
+
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<div id="app">
+
+    <!-- LOGO -->
+    <div class="logo-box">
+        <img src="icons/icon-512.png" class="logo">
+        <h1>DEANGELISBUS</h1>
+        <h2>Presenze Autisti</h2>
+    </div>
+
+    <!-- LOGIN -->
+    <div id="loginBox" class="box">
+        <h3><span class="material-icons-round">lock</span> Accesso Autisti</h3>
+
+        <label>Autista</label>
+        <select id="loginAutista"></select>
+
+        <label>PIN</label>
+        <input type="password" id="loginPin" placeholder="Inserisci PIN">
+
+        <button onclick="login()">ACCEDI</button>
+    </div>
+
+
+    <!-- INSERIMENTO PRESENZA -->
+    <div id="presenzaBox" class="box hidden">
+
+        <h3><span class="material-icons-round">edit</span> Inserisci Presenza</h3>
+
+        <label>Data</label>
+        <input type="date" id="data">
+
+        <label>Tipo</label>
+        <select id="tipo">
+            <option>CS</option>
+            <option>AM</option>
+            <option>AS</option>
+            <option>Urbano</option>
+            <option>Navetta</option>
+            <option>Giornaliera</option>
+        </select>
+
+        <label>Descrizione</label>
+        <select id="descrizione"></select>
+
+        <label>Ora Inizio</label>
+        <input type="time" id="oraInizio">
+
+        <label>Ora Fine</label>
+        <input type="time" id="oraFine">
+
+        <label>Note</label>
+        <textarea id="note"></textarea>
+
+        <button onclick="salvaPresenza()">
+            <span class="material-icons-round">save</span> SALVA
+        </button>
+
+        <button class="secondary" onclick="caricaStorico()">
+            <span class="material-icons-round">history</span> STORICO
+        </button>
+
+        <button class="danger" onclick="logout()">
+            <span class="material-icons-round">logout</span> ESCI
+        </button>
+    </div>
+
+
+    <!-- STORICO -->
+    <div id="storicoBox" class="box hidden">
+        <h3><span class="material-icons-round">history</span> Storico Presenze</h3>
+
+        <div id="storicoLista"></div>
+
+        <button class="secondary" onclick="backToPresenze()">TORNA INDIETRO</button>
+    </div>
+
+</div>
+
+
+<!-- TOAST -->
+<div id="toast"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
